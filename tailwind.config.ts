@@ -61,12 +61,35 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				admin: {
+					DEFAULT: 'hsl(var(--admin))',
+					foreground: 'hsl(var(--admin-foreground))'
+				},
+				staff: {
+					DEFAULT: 'hsl(var(--staff))',
+					foreground: 'hsl(var(--staff-foreground))'
+				},
+				student: {
+					DEFAULT: 'hsl(var(--student))',
+					foreground: 'hsl(var(--student-foreground))'
 				}
+			},
+			backgroundImage: {
+				'gradient-admin': 'var(--gradient-admin)',
+				'gradient-staff': 'var(--gradient-staff)',
+				'gradient-student': 'var(--gradient-student)',
+				'gradient-primary': 'var(--gradient-primary)'
+			},
+			boxShadow: {
+				'soft': 'var(--shadow-soft)',
+				'card': 'var(--shadow-card)',
+				'glow': 'var(--shadow-glow)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
-				sm: 'calc(var(--radius) - 4px)'
+				'sm': 'calc(var(--radius) - 4px)'
 			},
 			keyframes: {
 				'accordion-down': {

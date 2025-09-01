@@ -8,33 +8,52 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 248 250% 98%;
+    --foreground: 220 18% 16%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 220 18% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 220 18% 16%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 190 81% 67%;
+    --secondary-foreground: 220 18% 16%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 190 81% 67%;
+    --accent-foreground: 220 18% 16%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+
+    /* Custom ERP theme colors */
+    --admin: 221 83% 53%;
+    --admin-foreground: 0 0% 100%;
+    --staff: 142 71% 45%;
+    --staff-foreground: 0 0% 100%;
+    --student: 262 83% 58%;
+    --student-foreground: 0 0% 100%;
+    
+    /* Gradients */
+    --gradient-admin: linear-gradient(135deg, hsl(221 83% 53%), hsl(221 83% 63%));
+    --gradient-staff: linear-gradient(135deg, hsl(142 71% 45%), hsl(142 71% 55%));
+    --gradient-student: linear-gradient(135deg, hsl(262 83% 58%), hsl(262 83% 68%));
+    --gradient-primary: linear-gradient(135deg, hsl(221 83% 53%), hsl(190 81% 67%));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 6px -1px hsl(220 9% 46% / 0.1);
+    --shadow-card: 0 10px 15px -3px hsl(220 9% 46% / 0.1);
+    --shadow-glow: 0 0 20px hsl(var(--primary) / 0.3);
 
     --radius: 0.5rem;
 
