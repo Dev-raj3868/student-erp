@@ -76,9 +76,9 @@ const RoleSelection = () => {
                 </div>
                 <Button 
                   className={`w-full bg-${role.color} hover:bg-${role.color}/90 text-${role.color}-foreground`}
-                  onClick={() => navigate(`/dashboard/${role.id}`)}
+                  onClick={() => navigate('/auth')}
                 >
-                  Access {role.title} Dashboard
+                  Login as {role.title}
                 </Button>
               </CardContent>
             </Card>
