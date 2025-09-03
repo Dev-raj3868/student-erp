@@ -54,7 +54,7 @@ const AppRoutes = () => {
       
       <Route path="/dashboard" element={
         <ProtectedRoute>
-          <Navigate to={`/dashboard/${userRole?.role || 'student'}`} />
+          <DashboardLayout><div className="p-6"><h1 className="text-2xl font-bold">Welcome to EduManage Pro</h1><p className="text-muted-foreground mt-2">Select a section from the sidebar to get started.</p></div></DashboardLayout>
         </ProtectedRoute>
       } />
       
