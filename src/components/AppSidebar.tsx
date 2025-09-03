@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   Sidebar,
   SidebarContent,
@@ -92,9 +93,16 @@ interface AppSidebarProps {
 export function AppSidebar({ role }: AppSidebarProps) {
   const { open } = useSidebar();
   const location = useLocation();
+  const navigate = useNavigate();
+  const { signOut } = useAuth();
   const currentPath = location.pathname;
 
   const groups = menuItems[role] || [];
+
+  const handleLogout = async () => {
+    await signOut();
+    navigate('/auth');
+  };
 
   const isActive = (path: string) => currentPath === path;
   const getNavCls = ({ isActive }: { isActive: boolean }) =>
@@ -145,10 +153,13 @@ export function AppSidebar({ role }: AppSidebarProps) {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <NavLink to="/" className="hover:bg-destructive/10 text-destructive">
+                  <button 
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-2 px-2 py-1.5 text-sm hover:bg-destructive/10 text-destructive rounded"
+                  >
                     <LogOut className="h-4 w-4" />
                     {open && <span>Logout</span>}
-                  </NavLink>
+                  </button>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

@@ -37,7 +37,7 @@ const Auth = () => {
     e.preventDefault();
     setLoading(true);
     
-    const { error } = await signIn(loginData.email, loginData.password);
+    const { error, role } = await signIn(loginData.email, loginData.password, selectedRole);
     
     if (error) {
       toast({
@@ -50,7 +50,7 @@ const Auth = () => {
         title: "Welcome back!",
         description: "You have successfully logged in."
       });
-      navigate('/dashboard');
+      navigate(`/dashboard/${role || selectedRole}`);
     }
     
     setLoading(false);
