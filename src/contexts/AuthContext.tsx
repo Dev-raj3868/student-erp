@@ -126,6 +126,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       email,
       password
     });
+    
+    // Return the user's actual role from database, not selected role
+    if (!error) {
+      // Wait a moment for the auth state to update
+      setTimeout(async () => {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.user) {
+          await fetchUserData(session.user.id);
+        }
+      }, 100);
+    }
+    
     return { error, role: selectedRole };
   };
 

@@ -47,14 +47,22 @@ const ProtectedRoute = ({ children, requiredRole }: { children: React.ReactNode;
 const AppRoutes = () => {
   const { user, userRole } = useAuth();
 
+  // Redirect to role-specific dashboard when user lands on generic /dashboard
+  const getRoleBasedRedirect = () => {
+    if (userRole?.role === 'admin') return '/dashboard/admin';
+    if (userRole?.role === 'staff') return '/dashboard/staff';
+    if (userRole?.role === 'student') return '/dashboard/student';
+    return '/dashboard/student'; // default fallback
+  };
+
   return (
     <Routes>
-      <Route path="/auth" element={user ? <Navigate to="/dashboard" /> : <Auth />} />
-      <Route path="/" element={user ? <Navigate to="/dashboard" /> : <Auth />} />
+      <Route path="/auth" element={user ? <Navigate to={getRoleBasedRedirect()} /> : <Auth />} />
+      <Route path="/" element={user ? <Navigate to={getRoleBasedRedirect()} /> : <Auth />} />
       
       <Route path="/dashboard" element={
         <ProtectedRoute>
-          <DashboardLayout><div className="p-6"><h1 className="text-2xl font-bold">Welcome to EduManage Pro</h1><p className="text-muted-foreground mt-2">Select a section from the sidebar to get started.</p></div></DashboardLayout>
+          <Navigate to={getRoleBasedRedirect()} replace />
         </ProtectedRoute>
       } />
       

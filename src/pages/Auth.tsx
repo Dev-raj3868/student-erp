@@ -37,7 +37,7 @@ const Auth = () => {
     e.preventDefault();
     setLoading(true);
     
-    const { error, role } = await signIn(loginData.email, loginData.password, selectedRole);
+    const { error } = await signIn(loginData.email, loginData.password, selectedRole);
     
     if (error) {
       toast({
@@ -50,7 +50,8 @@ const Auth = () => {
         title: "Welcome back!",
         description: "You have successfully logged in."
       });
-      navigate(`/dashboard/${role || selectedRole}`);
+      // Let the auth context redirect based on actual user role
+      navigate('/dashboard');
     }
     
     setLoading(false);
