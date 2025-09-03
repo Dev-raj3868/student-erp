@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, Shield, Users, GraduationCap } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const Auth = () => {
@@ -15,6 +15,7 @@ const Auth = () => {
   const { toast } = useToast();
   
   const [loading, setLoading] = useState(false);
+  const [selectedRole, setSelectedRole] = useState<'admin' | 'staff' | 'student'>('student');
   const [loginData, setLoginData] = useState({ email: '', password: '' });
   const [signupData, setSignupData] = useState({
     email: '',
@@ -25,6 +26,12 @@ const Auth = () => {
     dateOfBirth: '',
     address: ''
   });
+
+  const roles = [
+    { id: 'admin' as const, title: 'Administrator', icon: Shield, description: 'Full system access' },
+    { id: 'staff' as const, title: 'Staff Member', icon: Users, description: 'Data entry and processing' },
+    { id: 'student' as const, title: 'Student', icon: GraduationCap, description: 'View records and information' }
+  ];
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,7 +63,7 @@ const Auth = () => {
     const { error } = await signUp(signupData.email, signupData.password, {
       firstName: signupData.firstName,
       lastName: signupData.lastName,
-    });
+    }, selectedRole);
     
     if (error) {
       toast({
@@ -91,6 +98,27 @@ const Auth = () => {
             <CardDescription>Login or create your account</CardDescription>
           </CardHeader>
           <CardContent>
+            {/* Role Selection */}
+            <div className="mb-6">
+              <Label className="text-base font-medium mb-3 block">Select Your Role</Label>
+              <div className="grid grid-cols-3 gap-2">
+                {roles.map((role) => (
+                  <Button
+                    key={role.id}
+                    variant={selectedRole === role.id ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setSelectedRole(role.id)}
+                    className="flex flex-col items-center gap-1 h-auto py-3"
+                  >
+                    <role.icon className="h-4 w-4" />
+                    <span className="text-xs">{role.title}</span>
+                  </Button>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground mt-2">
+                {roles.find(r => r.id === selectedRole)?.description}
+              </p>
+            </div>
             <Tabs defaultValue="login" className="w-full">
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="login">Login</TabsTrigger>

@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import Auth from "./pages/Auth";
-import RoleSelection from "./pages/RoleSelection";
+
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import StaffDashboard from "./pages/staff/StaffDashboard";
 import StudentDashboard from "./pages/student/StudentDashboard";
@@ -50,7 +50,7 @@ const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/auth" element={user ? <Navigate to="/dashboard" /> : <Auth />} />
-      <Route path="/" element={user ? <Navigate to="/dashboard" /> : <RoleSelection />} />
+      <Route path="/" element={user ? <Navigate to="/dashboard" /> : <Auth />} />
       
       <Route path="/dashboard" element={
         <ProtectedRoute>

@@ -25,7 +25,7 @@ interface AuthContextType {
   profile: Profile | null;
   userRole: UserRole | null;
   loading: boolean;
-  signUp: (email: string, password: string, userData: any) => Promise<{ error: any }>;
+  signUp: (email: string, password: string, userData: any, selectedRole?: string) => Promise<{ error: any }>;
   signIn: (email: string, password: string) => Promise<{ error: any }>;
   signOut: () => Promise<{ error: any }>;
   updateProfile: (updates: Partial<Profile>) => Promise<{ error: any }>;
@@ -103,8 +103,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return () => subscription.unsubscribe();
   }, []);
 
-  const signUp = async (email: string, password: string, userData: any) => {
-    const redirectUrl = `${window.location.origin}/dashboard/student`;
+  const signUp = async (email: string, password: string, userData: any, selectedRole?: string) => {
+    const redirectUrl = `${window.location.origin}/dashboard/${selectedRole || 'student'}`;
     
     const { error } = await supabase.auth.signUp({
       email,
@@ -114,6 +114,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         data: {
           first_name: userData.firstName,
           last_name: userData.lastName,
+          role: selectedRole || 'student'
         }
       }
     });
