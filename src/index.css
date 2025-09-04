@@ -72,6 +72,10 @@ All colors MUST be HSL.
     --sidebar-border: 220 13% 91%;
 
     --sidebar-ring: 217.2 91.2% 59.8%;
+    
+    /* Animation keyframes */
+    --floating-animation: floating 6s ease-in-out infinite;
+    --gradient-shift: gradient-shift 8s ease-in-out infinite;
   }
 
   .dark {
