@@ -1,4 +1,5 @@
 import { DashboardCard } from "@/components/DashboardCard";
+import { AIAssistant } from "@/components/AIAssistant";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +15,19 @@ import {
 } from "lucide-react";
 
 const StaffDashboard = () => {
+  const recentActivities = [
+    { id: 1, type: 'completed', action: 'Processed fee payment for Student ID: CS2021001', timestamp: '2 hours ago' },
+    { id: 2, type: 'pending', action: 'Hostel room allocation pending approval', timestamp: '4 hours ago' },
+    { id: 3, type: 'completed', action: 'Updated student contact information', timestamp: '6 hours ago' },
+    { id: 4, type: 'alert', action: 'Fee payment overdue reminder sent', timestamp: '8 hours ago' }
+  ];
+
+  const pendingTasks = [
+    { id: 1, title: 'Process fee receipts', dueDate: 'Today 5:00 PM', priority: 'high' },
+    { id: 2, title: 'Update student records', dueDate: 'Tomorrow', priority: 'medium' },
+    { id: 3, title: 'Hostel room inspection', dueDate: 'This week', priority: 'low' }
+  ];
+
   return (
     <div className="p-6 space-y-6">
       <div>
@@ -128,66 +142,52 @@ const StaffDashboard = () => {
         </Card>
       </div>
 
-      {/* Recent Activity & Statistics */}
-      <div className="grid gap-6 md:grid-cols-3">
-        <Card className="shadow-card">
+      {/* Recent Activities, Pending Tasks & AI Assistant */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <Card>
           <CardHeader>
-            <CardTitle className="text-base">This Week's Progress</CardTitle>
+            <CardTitle>Recent Activities</CardTitle>
+            <CardDescription>Your recent actions and updates</CardDescription>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-sm">Fee Receipts</span>
-                <span className="text-sm font-medium">156/200</span>
+          <CardContent className="space-y-4">
+            {recentActivities.map((activity) => (
+              <div key={activity.id} className="flex items-start gap-3 p-3 rounded-lg border">
+                <div className="mt-0.5">
+                  {activity.type === 'completed' && <CheckCircle className="h-4 w-4 text-green-600" />}
+                  {activity.type === 'pending' && <Clock className="h-4 w-4 text-yellow-600" />}
+                  {activity.type === 'alert' && <AlertCircle className="h-4 w-4 text-red-600" />}
+                </div>
+                <div className="flex-1">
+                  <p className="font-medium text-sm">{activity.action}</p>
+                  <p className="text-xs text-muted-foreground">{activity.timestamp}</p>
+                </div>
               </div>
-              <div className="w-full bg-muted rounded-full h-2">
-                <div className="bg-staff h-2 rounded-full" style={{ width: '78%' }}></div>
-              </div>
-            </div>
+            ))}
           </CardContent>
         </Card>
 
-        <Card className="shadow-card">
+        <Card>
           <CardHeader>
-            <CardTitle className="text-base">Recent Updates</CardTitle>
+            <CardTitle>Pending Tasks</CardTitle>
+            <CardDescription>Tasks that require your attention</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex items-center gap-2">
-              <CheckCircle className="h-3 w-3 text-emerald-600" />
-              <span className="text-sm">CS Dept results uploaded</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <AlertCircle className="h-3 w-3 text-amber-600" />
-              <span className="text-sm">Fee reminder sent to 45 students</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle className="h-3 w-3 text-emerald-600" />
-              <span className="text-sm">Room 204-B allocated</span>
-            </div>
+          <CardContent className="space-y-4">
+            {pendingTasks.map((task) => (
+              <div key={task.id} className="flex items-center justify-between p-3 rounded-lg border">
+                <div>
+                  <p className="font-medium text-sm">{task.title}</p>
+                  <p className="text-xs text-muted-foreground">Due: {task.dueDate}</p>
+                </div>
+                <Badge variant={task.priority === 'high' ? 'destructive' : task.priority === 'medium' ? 'default' : 'secondary'}>
+                  {task.priority}
+                </Badge>
+              </div>
+            ))}
           </CardContent>
         </Card>
 
-        <Card className="shadow-card">
-          <CardHeader>
-            <CardTitle className="text-base">Department Stats</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <span className="text-sm">Active Cases</span>
-                <span className="text-sm font-medium">34</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-sm">Completed</span>
-                <span className="text-sm font-medium">127</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-sm">Success Rate</span>
-                <span className="text-sm font-medium text-staff">94%</span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        {/* AI Assistant */}
+        <AIAssistant role="staff" />
       </div>
     </div>
   );

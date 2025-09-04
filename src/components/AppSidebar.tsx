@@ -78,6 +78,7 @@ const menuItems: Record<string, MenuGroup[]> = {
         { title: "Dashboard", url: "/dashboard/student", icon: Home },
         { title: "Admission Status", url: "/dashboard/student/admission", icon: GraduationCap },
         { title: "Fee Records", url: "/dashboard/student/fees", icon: CreditCard },
+        { title: "Pay Fees", url: "/dashboard/student/pay-fee", icon: Receipt },
         { title: "Hostel Info", url: "/dashboard/student/hostel", icon: Building2 },
         { title: "Library Records", url: "/dashboard/student/library", icon: BookOpen },
         { title: "Exam Results", url: "/dashboard/student/exams", icon: FileText },

@@ -1,6 +1,8 @@
 import { DashboardCard } from "@/components/DashboardCard";
+import { AIAssistant } from "@/components/AIAssistant";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, PieChart, Pie, Cell } from 'recharts';
 import { 
   Users, 
   DollarSign, 
@@ -13,6 +15,23 @@ import {
 } from "lucide-react";
 
 const AdminDashboard = () => {
+  const monthlyData = [
+    { name: 'Jan', students: 400 },
+    { name: 'Feb', students: 300 },
+    { name: 'Mar', students: 200 },
+    { name: 'Apr', students: 278 },
+    { name: 'May', students: 189 },
+    { name: 'Jun', students: 239 },
+  ];
+
+  const feeData = [
+    { name: 'Paid', value: 400 },
+    { name: 'Pending', value: 300 },
+    { name: 'Overdue', value: 50 },
+  ];
+
+  const COLORS = ['#0088FE', '#00C49F', '#FFBB28'];
+
   return (
     <div className="p-6 space-y-6">
       <div>
@@ -127,6 +146,64 @@ const AdminDashboard = () => {
             </div>
           </CardContent>
         </Card>
+      </div>
+
+      {/* Charts and AI Assistant */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Monthly Enrollments</CardTitle>
+                <CardDescription>Student enrollment trends over time</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ResponsiveContainer width="100%" height={300}>
+                  <LineChart data={monthlyData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="name" />
+                    <YAxis />
+                    <Tooltip />
+                    <Line type="monotone" dataKey="students" stroke="#8884d8" strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Fee Collection Status</CardTitle>
+                <CardDescription>Current semester fee collection breakdown</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ResponsiveContainer width="100%" height={300}>
+                  <PieChart>
+                    <Pie
+                      data={feeData}
+                      cx="50%"
+                      cy="50%"
+                      labelLine={false}
+                      outerRadius={80}
+                      fill="#8884d8"
+                      dataKey="value"
+                      label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                    >
+                      {feeData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                      ))}
+                    </Pie>
+                    <Tooltip />
+                  </PieChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* AI Assistant */}
+        <div>
+          <AIAssistant role="admin" />
+        </div>
       </div>
 
       {/* Department Overview */}

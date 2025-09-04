@@ -30,6 +30,8 @@ import Admission from "./pages/student/Admission";
 import StudentFees from "./pages/student/Fees";
 import StudentHostel from "./pages/student/Hostel";
 import Library from "./pages/student/Library";
+import PayFee from "./pages/student/PayFee";
+import FeeSlip from "./pages/student/FeeSlip";
 import StudentExams from "./pages/student/Exams";
 
 const queryClient = new QueryClient();
@@ -109,6 +111,8 @@ const AppRoutes = () => {
       <Route path="/dashboard/student/hostel" element={<ProtectedRoute requiredRole="student"><DashboardLayout><StudentHostel /></DashboardLayout></ProtectedRoute>} />
       <Route path="/dashboard/student/library" element={<ProtectedRoute requiredRole="student"><DashboardLayout><Library /></DashboardLayout></ProtectedRoute>} />
       <Route path="/dashboard/student/exams" element={<ProtectedRoute requiredRole="student"><DashboardLayout><StudentExams /></DashboardLayout></ProtectedRoute>} />
+      <Route path="/dashboard/student/pay-fee" element={<ProtectedRoute requiredRole="student"><DashboardLayout><PayFee /></DashboardLayout></ProtectedRoute>} />
+      <Route path="/dashboard/student/fee-slip" element={<ProtectedRoute requiredRole="student"><DashboardLayout><FeeSlip /></DashboardLayout></ProtectedRoute>} />
       
       <Route path="*" element={<NotFound />} />
     </Routes>

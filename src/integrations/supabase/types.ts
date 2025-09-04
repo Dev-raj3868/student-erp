@@ -14,6 +14,96 @@ export type Database = {
   }
   public: {
     Tables: {
+      fee_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          fee_items: Json
+          id: string
+          order_id: string
+          payment_date: string | null
+          payment_id: string
+          payment_method: string | null
+          razorpay_signature: string | null
+          receipt_url: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          fee_items: Json
+          id?: string
+          order_id: string
+          payment_date?: string | null
+          payment_id: string
+          payment_method?: string | null
+          razorpay_signature?: string | null
+          receipt_url?: string | null
+          status: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          fee_items?: Json
+          id?: string
+          order_id?: string
+          payment_date?: string | null
+          payment_id?: string
+          payment_method?: string | null
+          razorpay_signature?: string | null
+          receipt_url?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      fee_structure: {
+        Row: {
+          academic_year: string
+          amount: number
+          created_at: string
+          description: string
+          due_date: string | null
+          fee_type: string
+          id: string
+          is_active: boolean
+          semester: string | null
+          updated_at: string
+        }
+        Insert: {
+          academic_year: string
+          amount: number
+          created_at?: string
+          description: string
+          due_date?: string | null
+          fee_type: string
+          id?: string
+          is_active?: boolean
+          semester?: string | null
+          updated_at?: string
+        }
+        Update: {
+          academic_year?: string
+          amount?: number
+          created_at?: string
+          description?: string
+          due_date?: string | null
+          fee_type?: string
+          id?: string
+          is_active?: boolean
+          semester?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           address: string | null
@@ -53,6 +143,50 @@ export type Database = {
         }
         Relationships: []
       }
+      student_fees: {
+        Row: {
+          amount_due: number
+          amount_paid: number
+          created_at: string
+          due_date: string
+          fee_structure_id: string
+          id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_due: number
+          amount_paid?: number
+          created_at?: string
+          due_date: string
+          fee_structure_id: string
+          id?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_due?: number
+          amount_paid?: number
+          created_at?: string
+          due_date?: string
+          fee_structure_id?: string
+          id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_fees_fee_structure_id_fkey"
+            columns: ["fee_structure_id"]
+            isOneToOne: false
+            referencedRelation: "fee_structure"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -79,6 +213,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      generate_fee_slip: {
+        Args: { payment_id: string }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

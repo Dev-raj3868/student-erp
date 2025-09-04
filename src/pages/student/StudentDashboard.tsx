@@ -1,4 +1,5 @@
 import { DashboardCard } from "@/components/DashboardCard";
+import { AIAssistant } from "@/components/AIAssistant";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -11,7 +12,8 @@ import {
   Download,
   CheckCircle,
   AlertCircle,
-  Calendar
+  Calendar,
+  Home
 } from "lucide-react";
 
 const StudentDashboard = () => {
@@ -50,6 +52,41 @@ const StudentDashboard = () => {
           description="Currently borrowed"
           icon={BookOpen}
         />
+      </div>
+
+      {/* Quick Actions & AI Assistant */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Quick Actions</CardTitle>
+              <CardDescription>Frequently used features</CardDescription>
+            </CardHeader>
+            <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <Button variant="outline" className="h-20 flex flex-col gap-2">
+                <CreditCard className="h-6 w-6" />
+                <span className="text-sm">Pay Fees</span>
+              </Button>
+              <Button variant="outline" className="h-20 flex flex-col gap-2">
+                <BookOpen className="h-6 w-6" />
+                <span className="text-sm">View Results</span>
+              </Button>
+              <Button variant="outline" className="h-20 flex flex-col gap-2">
+                <Home className="h-6 w-6" />
+                <span className="text-sm">Hostel Info</span>
+              </Button>
+              <Button variant="outline" className="h-20 flex flex-col gap-2">
+                <Calendar className="h-6 w-6" />
+                <span className="text-sm">Library</span>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* AI Assistant */}
+        <div>
+          <AIAssistant role="student" />
+        </div>
       </div>
 
       {/* Status Cards */}

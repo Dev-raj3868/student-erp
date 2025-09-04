@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { BookOpen, Shield, Users, GraduationCap } from 'lucide-react';
+import { PasswordInput } from '@/components/PasswordInput';
+import { BookOpen, Shield, Users, GraduationCap, Sparkles, Star } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const Auth = () => {
@@ -83,20 +84,38 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-primary flex items-center justify-center p-6">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <BookOpen className="h-10 w-10 text-white" />
-            <h1 className="text-3xl font-bold text-white">EduManage Pro</h1>
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-primary via-secondary to-accent animate-gradient-shift" 
+         style={{ backgroundSize: '200% 200%' }}>
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0">
+        <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-white/10 rounded-full animate-floating" style={{ animationDelay: '0s' }}></div>
+        <div className="absolute top-3/4 right-1/4 w-24 h-24 bg-white/5 rounded-full animate-floating" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute top-1/2 left-3/4 w-20 h-20 bg-white/15 rounded-full animate-floating" style={{ animationDelay: '4s' }}></div>
+        <Sparkles className="absolute top-1/3 right-1/3 h-6 w-6 text-white/30 animate-floating" style={{ animationDelay: '1s' }} />
+        <Star className="absolute bottom-1/3 left-1/3 h-5 w-5 text-white/20 animate-floating" style={{ animationDelay: '3s' }} />
+      </div>
+      
+      <div className="relative z-10 min-h-screen flex items-center justify-center p-6">
+        <div className="w-full max-w-md animate-fade-in">
+          <div className="text-center mb-8 animate-scale-in">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="relative">
+                <BookOpen className="h-12 w-12 text-white animate-glow" />
+                <div className="absolute inset-0 h-12 w-12 bg-white/20 rounded-full blur-lg"></div>
+              </div>
+              <h1 className="text-4xl font-bold text-white drop-shadow-lg">EduManage Pro</h1>
+            </div>
+            <p className="text-white/90 text-lg">Experience the future of education management</p>
           </div>
-          <p className="text-white/90">Sign in to access your dashboard</p>
-        </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Authentication</CardTitle>
-            <CardDescription>Login or create your account</CardDescription>
+        <Card className="backdrop-blur-sm bg-white/95 shadow-2xl border-0 animate-scale-in" style={{ animationDelay: '0.2s' }}>
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              Welcome Back
+            </CardTitle>
+            <CardDescription className="text-muted-foreground">
+              Login or create your account to continue
+            </CardDescription>
           </CardHeader>
           <CardContent>
             {/* Role Selection */}
@@ -141,9 +160,8 @@ const Auth = () => {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="login-password">Password</Label>
-                    <Input
+                    <PasswordInput
                       id="login-password"
-                      type="password"
                       placeholder="Enter your password"
                       value={loginData.password}
                       onChange={(e) => setLoginData({...loginData, password: e.target.value})}
@@ -193,9 +211,8 @@ const Auth = () => {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="signup-password">Password</Label>
-                    <Input
+                    <PasswordInput
                       id="signup-password"
-                      type="password"
                       placeholder="Create a password"
                       value={signupData.password}
                       onChange={(e) => setSignupData({...signupData, password: e.target.value})}
@@ -220,6 +237,7 @@ const Auth = () => {
             </Tabs>
           </CardContent>
         </Card>
+        </div>
       </div>
     </div>
   );
