@@ -45,26 +45,40 @@ const ProtectedRoute = ({ children, requiredRole }: { children: React.ReactNode;
 };
 
 const AppRoutes = () => {
-  const { user, userRole } = useAuth();
+  const { user, userRole, loading } = useAuth();
 
   // Redirect to role-specific dashboard when user lands on generic /dashboard
-  const getRoleBasedRedirect = () => {
-    if (userRole?.role === 'admin') return '/dashboard/admin';
-    if (userRole?.role === 'staff') return '/dashboard/staff';
-    if (userRole?.role === 'student') return '/dashboard/student';
-    return '/dashboard/student'; // default fallback
+  const getRoleBasedRedirect = (): string | null => {
+    if (!userRole?.role) return null; // wait until role loads to avoid defaulting to student
+    if (userRole.role === 'admin') return '/dashboard/admin';
+    if (userRole.role === 'staff') return '/dashboard/staff';
+    if (userRole.role === 'student') return '/dashboard/student';
+    return '/dashboard/student'; // safe fallback
   };
 
   return (
     <Routes>
-      <Route path="/auth" element={user ? <Navigate to={getRoleBasedRedirect()} /> : <Auth />} />
-      <Route path="/" element={user ? <Navigate to={getRoleBasedRedirect()} /> : <Auth />} />
+      <Route
+        path="/auth"
+        element={
+          user ? (getRoleBasedRedirect() ? <Navigate to={getRoleBasedRedirect()!} /> : <div>Loading...</div>) : <Auth />
+        }
+      />
+      <Route
+        path="/"
+        element={
+          user ? (getRoleBasedRedirect() ? <Navigate to={getRoleBasedRedirect()!} /> : <div>Loading...</div>) : <Auth />
+        }
+      />
       
-      <Route path="/dashboard" element={
-        <ProtectedRoute>
-          <Navigate to={getRoleBasedRedirect()} replace />
-        </ProtectedRoute>
-      } />
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            {getRoleBasedRedirect() ? <Navigate to={getRoleBasedRedirect()!} replace /> : <div>Loading...</div>}
+          </ProtectedRoute>
+        }
+      />
       
       <Route path="/dashboard/settings" element={
         <ProtectedRoute>
