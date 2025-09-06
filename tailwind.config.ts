@@ -79,12 +79,16 @@ export default {
 				'gradient-admin': 'var(--gradient-admin)',
 				'gradient-staff': 'var(--gradient-staff)',
 				'gradient-student': 'var(--gradient-student)',
-				'gradient-primary': 'var(--gradient-primary)'
+				'gradient-primary': 'var(--gradient-primary)',
+				'gradient-aurora': 'var(--gradient-aurora)',
+				'gradient-mesh': 'var(--gradient-mesh)'
 			},
 			boxShadow: {
 				'soft': 'var(--shadow-soft)',
 				'card': 'var(--shadow-card)',
-				'glow': 'var(--shadow-glow)'
+				'glow': 'var(--shadow-glow)',
+				'glass': 'var(--shadow-glass)',
+				'neon': 'var(--shadow-neon)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -128,6 +132,48 @@ export default {
 				'glow': {
 					'0%, 100%': { boxShadow: '0 0 20px hsl(var(--primary) / 0.3)' },
 					'50%': { boxShadow: '0 0 40px hsl(var(--primary) / 0.6)' }
+				},
+				'aurora': {
+					'0%': { 
+						transform: 'translateX(-100%) skewX(18deg)',
+						opacity: '0'
+					},
+					'15%': { 
+						transform: 'translateX(-50%) skewX(18deg)',
+						opacity: '1'
+					},
+					'85%': { 
+						transform: 'translateX(50%) skewX(18deg)',
+						opacity: '1'
+					},
+					'100%': { 
+						transform: 'translateX(100%) skewX(18deg)',
+						opacity: '0'
+					}
+				},
+				'pulse-glow': {
+					'0%, 100%': { 
+						boxShadow: '0 0 20px hsl(var(--primary) / 0.4)',
+						transform: 'scale(1)'
+					},
+					'50%': { 
+						boxShadow: '0 0 40px hsl(var(--primary) / 0.8)',
+						transform: 'scale(1.02)'
+					}
+				},
+				'slide-up': {
+					'0%': { 
+						transform: 'translateY(100px)',
+						opacity: '0'
+					},
+					'100%': { 
+						transform: 'translateY(0)',
+						opacity: '1'
+					}
+				},
+				'rotate-slow': {
+					'0%': { transform: 'rotate(0deg)' },
+					'100%': { transform: 'rotate(360deg)' }
 				}
 			},
 			animation: {
@@ -137,7 +183,11 @@ export default {
 				'gradient-shift': 'gradient-shift 8s ease-in-out infinite',
 				'fade-in': 'fade-in 0.5s ease-out',
 				'scale-in': 'scale-in 0.3s ease-out',
-				'glow': 'glow 2s ease-in-out infinite'
+				'glow': 'glow 2s ease-in-out infinite',
+				'aurora': 'aurora 8s linear infinite',
+				'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
+				'slide-up': 'slide-up 0.6s ease-out',
+				'rotate-slow': 'rotate-slow 20s linear infinite'
 			}
 		}
 	},
