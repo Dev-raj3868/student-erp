@@ -1,5 +1,8 @@
 import { DashboardCard } from "@/components/DashboardCard";
 import { AIAssistant } from "@/components/AIAssistant";
+import { AINotifications } from "@/components/AINotifications";
+import { VoiceToText } from "@/components/VoiceToText";
+import { OCRAutoFill } from "@/components/OCRAutoFill";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -52,6 +55,37 @@ const StudentDashboard = () => {
           description="Currently borrowed"
           icon={BookOpen}
         />
+      </div>
+
+      {/* AI Features Section */}
+      <div className="grid gap-6 md:grid-cols-3 mb-6">
+        <AINotifications userRole="student" />
+        
+        <Card className="shadow-card">
+          <CardHeader>
+            <CardTitle>Voice Notes</CardTitle>
+            <CardDescription>Speak to take notes or search</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <VoiceToText 
+              onTranscription={(text) => console.log('Student voice input:', text)}
+              placeholder="Speak to take notes or search..."
+            />
+          </CardContent>
+        </Card>
+        
+        <Card className="shadow-card">
+          <CardHeader>
+            <CardTitle>Document Scanner</CardTitle>
+            <CardDescription>Scan textbooks, notes, or assignments</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <OCRAutoFill 
+              onTextExtracted={(text) => console.log('Student OCR text:', text)}
+              placeholder="Scan textbooks, notes, or assignments..."
+            />
+          </CardContent>
+        </Card>
       </div>
 
       {/* Quick Actions & AI Assistant */}

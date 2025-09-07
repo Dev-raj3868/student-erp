@@ -1,5 +1,8 @@
 import { DashboardCard } from "@/components/DashboardCard";
 import { AIAssistant } from "@/components/AIAssistant";
+import { AINotifications } from "@/components/AINotifications";
+import { VoiceToText } from "@/components/VoiceToText";
+import { OCRAutoFill } from "@/components/OCRAutoFill";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, PieChart, Pie, Cell } from 'recharts';
@@ -71,6 +74,37 @@ const AdminDashboard = () => {
           icon={BookOpen}
           trend={{ value: 5.7, isPositive: true }}
         />
+      </div>
+
+      {/* AI Features Section */}
+      <div className="grid gap-6 md:grid-cols-3">
+        <AINotifications userRole="admin" />
+        
+        <Card className="shadow-card">
+          <CardHeader>
+            <CardTitle>Voice-to-Text Input</CardTitle>
+            <CardDescription>Speak to add admin notes or instructions</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <VoiceToText 
+              onTranscription={(text) => console.log('Admin voice input:', text)}
+              placeholder="Speak to add admin notes or instructions..."
+            />
+          </CardContent>
+        </Card>
+        
+        <Card className="shadow-card">
+          <CardHeader>
+            <CardTitle>OCR Document Scanner</CardTitle>
+            <CardDescription>Scan documents, forms, or certificates</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <OCRAutoFill 
+              onTextExtracted={(text) => console.log('Admin OCR text:', text)}
+              placeholder="Scan documents, forms, or certificates..."
+            />
+          </CardContent>
+        </Card>
       </div>
 
       {/* Quick Actions & Recent Activity */}

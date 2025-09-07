@@ -1,5 +1,8 @@
 import { DashboardCard } from "@/components/DashboardCard";
 import { AIAssistant } from "@/components/AIAssistant";
+import { AINotifications } from "@/components/AINotifications";
+import { VoiceToText } from "@/components/VoiceToText";
+import { OCRAutoFill } from "@/components/OCRAutoFill";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -63,6 +66,37 @@ const StaffDashboard = () => {
           description="Student records updated"
           icon={Users}
         />
+      </div>
+
+      {/* AI Features Section */}
+      <div className="grid gap-6 md:grid-cols-3">
+        <AINotifications userRole="staff" />
+        
+        <Card className="shadow-card">
+          <CardHeader>
+            <CardTitle>Voice Data Entry</CardTitle>
+            <CardDescription>Speak to enter student data or notes</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <VoiceToText 
+              onTranscription={(text) => console.log('Staff voice input:', text)}
+              placeholder="Speak to enter student data or notes..."
+            />
+          </CardContent>
+        </Card>
+        
+        <Card className="shadow-card">
+          <CardHeader>
+            <CardTitle>Document Scanner</CardTitle>
+            <CardDescription>Scan student forms or documents</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <OCRAutoFill 
+              onTextExtracted={(text) => console.log('Staff OCR text:', text)}
+              placeholder="Scan student forms or documents..."
+            />
+          </CardContent>
+        </Card>
       </div>
 
       {/* Task Management */}
