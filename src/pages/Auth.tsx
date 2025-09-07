@@ -84,34 +84,34 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-aurora animate-gradient-shift" 
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-500 to-white" 
          style={{ backgroundSize: '400% 400%' }}>
       
-      {/* Mesh Background Overlay */}
-      <div className="absolute inset-0 bg-gradient-mesh opacity-60 animate-pulse-glow"></div>
+      {/* Blue and White Background Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/20 via-transparent to-white/30 opacity-80 animate-pulse-glow"></div>
       
-      {/* Aurora Light Effects */}
+      {/* Blue Light Effects */}
       <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent animate-aurora" style={{ animationDelay: '0s' }}></div>
-        <div className="absolute top-20 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-400/40 to-transparent animate-aurora" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute top-40 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-blue-400/60 to-transparent animate-aurora" style={{ animationDelay: '4s' }}></div>
+        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-blue-400/50 to-transparent animate-aurora" style={{ animationDelay: '0s' }}></div>
+        <div className="absolute top-20 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-aurora" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute top-40 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-blue-300/60 to-transparent animate-aurora" style={{ animationDelay: '4s' }}></div>
       </div>
       
       {/* Animated Background Elements */}
       <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-gradient-to-br from-cyan-400/20 to-purple-600/20 rounded-full animate-floating blur-sm" style={{ animationDelay: '0s' }}></div>
-        <div className="absolute top-3/4 right-1/4 w-24 h-24 bg-gradient-to-br from-purple-400/15 to-blue-600/15 rounded-full animate-floating blur-sm" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute top-1/2 left-3/4 w-20 h-20 bg-gradient-to-br from-blue-400/25 to-cyan-600/25 rounded-full animate-floating blur-sm" style={{ animationDelay: '4s' }}></div>
-        <div className="absolute top-3/4 left-1/2 w-16 h-16 bg-gradient-to-br from-indigo-400/20 to-pink-600/20 rounded-full animate-floating blur-sm" style={{ animationDelay: '6s' }}></div>
+        <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-gradient-to-br from-blue-400/20 to-white/20 rounded-full animate-floating blur-sm" style={{ animationDelay: '0s' }}></div>
+        <div className="absolute top-3/4 right-1/4 w-24 h-24 bg-gradient-to-br from-white/15 to-blue-600/15 rounded-full animate-floating blur-sm" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute top-1/2 left-3/4 w-20 h-20 bg-gradient-to-br from-blue-300/25 to-white/25 rounded-full animate-floating blur-sm" style={{ animationDelay: '4s' }}></div>
+        <div className="absolute top-3/4 left-1/2 w-16 h-16 bg-gradient-to-br from-blue-500/20 to-white/20 rounded-full animate-floating blur-sm" style={{ animationDelay: '6s' }}></div>
         
         {/* Floating Icons */}
-        <Sparkles className="absolute top-1/3 right-1/3 h-6 w-6 text-cyan-300/60 animate-floating drop-shadow-lg" style={{ animationDelay: '1s' }} />
-        <Star className="absolute bottom-1/3 left-1/3 h-5 w-5 text-purple-300/50 animate-floating drop-shadow-lg" style={{ animationDelay: '3s' }} />
-        <BookOpen className="absolute top-1/6 left-1/6 h-4 w-4 text-blue-300/40 animate-floating drop-shadow-lg" style={{ animationDelay: '5s' }} />
+        <Sparkles className="absolute top-1/3 right-1/3 h-6 w-6 text-blue-300/60 animate-floating drop-shadow-lg" style={{ animationDelay: '1s' }} />
+        <Star className="absolute bottom-1/3 left-1/3 h-5 w-5 text-white/50 animate-floating drop-shadow-lg" style={{ animationDelay: '3s' }} />
+        <BookOpen className="absolute top-1/6 left-1/6 h-4 w-4 text-blue-200/40 animate-floating drop-shadow-lg" style={{ animationDelay: '5s' }} />
         
         {/* Rotating Elements */}
         <div className="absolute top-1/5 right-1/5 w-8 h-8 border border-white/20 rounded-full animate-rotate-slow"></div>
-        <div className="absolute bottom-1/5 right-2/5 w-6 h-6 border border-cyan-400/30 rounded-full animate-rotate-slow" style={{ animationDelay: '10s' }}></div>
+        <div className="absolute bottom-1/5 right-2/5 w-6 h-6 border border-blue-400/30 rounded-full animate-rotate-slow" style={{ animationDelay: '10s' }}></div>
       </div>
       
       <div className="relative z-10 min-h-screen flex items-center justify-center p-6">
@@ -123,7 +123,7 @@ const Auth = () => {
                 <div className="absolute inset-0 h-12 w-12 bg-gradient-to-r from-cyan-400/30 to-purple-600/30 rounded-full blur-xl animate-pulse-glow"></div>
                 <div className="absolute -inset-2 bg-gradient-to-r from-cyan-400/20 to-purple-600/20 rounded-full blur-lg opacity-75 group-hover:opacity-100 transition-opacity"></div>
               </div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-white via-cyan-100 to-purple-100 bg-clip-text text-transparent drop-shadow-2xl animate-pulse-glow">
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-white via-blue-100 to-blue-200 bg-clip-text text-transparent drop-shadow-2xl animate-pulse-glow">
                 EduManage Pro
               </h1>
             </div>
@@ -134,7 +134,7 @@ const Auth = () => {
 
         <Card className="backdrop-blur-xl bg-white/10 border border-white/20 shadow-glass animate-scale-in hover:shadow-neon transition-all duration-500" style={{ animationDelay: '0.2s' }}>
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl bg-gradient-to-r from-white via-cyan-100 to-purple-100 bg-clip-text text-transparent animate-pulse-glow">
+            <CardTitle className="text-2xl bg-gradient-to-r from-white via-blue-100 to-blue-200 bg-clip-text text-transparent animate-pulse-glow">
               Welcome Back
             </CardTitle>
             <CardDescription className="text-white/80 animate-fade-in" style={{ animationDelay: '0.4s' }}>
@@ -154,7 +154,7 @@ const Auth = () => {
                     onClick={() => setSelectedRole(role.id)}
                     className={`flex flex-col items-center gap-1 h-auto py-3 transition-all duration-300 hover:scale-105 animate-fade-in ${
                       selectedRole === role.id 
-                        ? 'bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-neon' 
+                        ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-neon' 
                         : 'bg-white/10 border-white/30 text-white/90 hover:bg-white/20'
                     }`}
                     style={{ animationDelay: `${0.6 + index * 0.1}s` }}
@@ -170,8 +170,8 @@ const Auth = () => {
             </div>
             <Tabs defaultValue="login" className="w-full animate-fade-in" style={{ animationDelay: '0.7s' }}>
               <TabsList className="grid w-full grid-cols-2 bg-white/10 border-white/20">
-                <TabsTrigger value="login" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:to-purple-600 data-[state=active]:text-white text-white/80 hover:text-white transition-all">Login</TabsTrigger>
-                <TabsTrigger value="signup" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:to-purple-600 data-[state=active]:text-white text-white/80 hover:text-white transition-all">Sign Up</TabsTrigger>
+                <TabsTrigger value="login" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-blue-600 data-[state=active]:text-white text-white/80 hover:text-white transition-all">Login</TabsTrigger>
+                <TabsTrigger value="signup" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-blue-600 data-[state=active]:text-white text-white/80 hover:text-white transition-all">Sign Up</TabsTrigger>
               </TabsList>
               
               <TabsContent value="login">
